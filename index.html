@@ -11,6 +11,14 @@
 </head>
 
 <body>
+  <script>
+    const route = sessionStorage.getItem("github-pages-route");
+
+    if (route) {
+      sessionStorage.removeItem("github-pages-route");
+      history.replaceState(null, "", "/sunnsikt" + route);
+    }
+  </script>
   <div id="root"></div>
 </body>
 
