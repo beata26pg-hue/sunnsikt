@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        const base = "/sunnsikt";
+        const path = window.location.pathname;
+        const route = path.startsWith(base) ? path.slice(base.length) : path;
+
+        sessionStorage.setItem(
+            "github-pages-route",
+            route + window.location.search + window.location.hash
+        );
+
+        window.location.replace(base + "/");
+    </script>
+</head>
+
+<body></body>
+
+</html>
