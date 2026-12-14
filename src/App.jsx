@@ -1,19 +1,27 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import Home from "./pages/Home";
+import Shop from "./pages/Shop";
+import Product from "./pages/Product";
+import Cart from "./pages/Cart";
+import Recipes from "./pages/Recipes";
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
+      <BrowserRouter basename="/sunnsikt">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/butikk" element={<Shop />} />
+          <Route path="/produkt/:slug" element={<Product />} />
+          <Route path="/handlekurv" element={<Cart />} />
+          <Route path="/oppskrifter" element={<Recipes />} />
+        </Routes>
+      </BrowserRouter>
       <section id="center">
 
 
       </section>
-
     </>
   )
 }
