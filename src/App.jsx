@@ -20,10 +20,6 @@ function App() {
           <Route path="/oppskrifter" element={<Recipes />} />
         </Route>
       </Routes>
-      <section id="center">
-
-
-      </section>
     </>
   )
 }

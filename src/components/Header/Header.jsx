@@ -1,4 +1,4 @@
-import './header.css';
+import './Header.css';
 import { NavLink, Link } from 'react-router-dom';
 
 export default function Header() {
@@ -7,8 +7,7 @@ export default function Header() {
             <div className="header-inner">
 
                 <Link to="/" className="logo">
-                    <img src="./icons.svg" alt="" />
-                    <span>Sunnsykt godt</span>
+                    <img src="./logo.svg" alt="" />
                 </Link>
 
                 <nav className="main-nav">
