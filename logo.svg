@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 100" role="img" aria-labelledby="title">
+  <title id="title">Sunnsykt godt</title>
+  <g transform="translate(8 8)">
+    <path d="M18 52C20 22 43 5 83 2C81 39 61 66 29 70C22 67 18 61 18 52Z" fill="#5B9B22"/>
+    <path d="M24 65C39 47 54 31 75 14" fill="none" stroke="#477A55" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M8 47C-1 30 4 17 23 12C36 23 37 39 25 53C18 55 12 52 8 47Z" fill="#78AD38"/>
+    <path d="M10 47C15 36 20 27 26 18" fill="none" stroke="#477A55" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="68" font-family="Arial, Helvetica, sans-serif" font-size="53" font-weight="750" letter-spacing="-2.1" fill="#111111">Sunnsykt godt</text>
+</svg>
