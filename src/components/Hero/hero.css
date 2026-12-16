@@ -1,5 +1,5 @@
 .hero {
-    background-image: url("./images/hero-bg.png");
+    background-image: url("/images/hero-bg.png");
     background-color: var(--color-background);
     min-height: 160px;
     padding: 40px 5%;

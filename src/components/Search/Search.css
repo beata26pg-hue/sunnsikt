@@ -1,0 +1,41 @@
+.search {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.search input {
+    width: 200px;
+    padding: 10px 16px;
+    border: 1px solid #e5e1d8;
+    border-radius: 24px;
+    background: #fff;
+}
+
+.search button,
+.cart-link {
+    border: 0;
+    background: none;
+    color: #171717;
+    font-size: 25px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cart-link {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -7px;
+    right: -9px;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ed8b32;
+    color: white;
+    font-size: 11px;
+}

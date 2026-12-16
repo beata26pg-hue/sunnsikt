@@ -1,13 +1,18 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 
-export default function layout() {
+export default function Layout() {
+    const [searchTerm, setSearchTerm] = useState('');
     return (
         <>
-            <Header />
+            <Header
+                searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
+            />
             <main>
-                <Outlet />
+                <Outlet context={{ searchTerm }} />
             </main>
             <Footer />
         </>

@@ -1,7 +1,8 @@
+import Search from '../Search/search';
 import './Header.css';
 import { NavLink, Link } from 'react-router-dom';
 
-export default function Header() {
+export default function Header({ searchTerm, onSearchChange }) {
     return (
         <header className="site-header">
             <div className="header-inner">
@@ -15,23 +16,14 @@ export default function Header() {
                     <NavLink to="/oppskrifter">Oppskrifter</NavLink>
                     <NavLink to="/om-oss">Om oss</NavLink>
                 </nav>
+                <Search
+                    searchTerm={searchTerm}
+                    onSearchChange={onSearchChange}
+                />
+                <button type="button" aria-label="Favoritter">
+                    ♡
+                </button>
 
-                <div className="header-actions">
-                    <input
-                        type="search"
-                        placeholder="Søk etter produkter ..."
-                        aria-label="Søk etter produkter"
-                    />
-
-                    <button type="button" aria-label="Favoritter">
-                        ♡
-                    </button>
-
-                    <Link to="/handlekurv" className="cart-link">
-                        🛒
-                        <span className="cart-count">0</span>
-                    </Link>
-                </div>
 
             </div>
         </header>
