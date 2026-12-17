@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
-import Recipes from "./pages/Recipes";
+import Events from "./pages/Events";
 import './App.css'
 
 function App() {
@@ -13,11 +13,11 @@ function App() {
     <>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Shop />} />
           <Route path="/butikk" element={<Shop />} />
           <Route path="/produkt/:slug" element={<Product />} />
           <Route path="/handlekurv" element={<Cart />} />
-          <Route path="/oppskrifter" element={<Recipes />} />
+          <Route path="/arrangementer" element={<Events />} />
         </Route>
       </Routes>
     </>

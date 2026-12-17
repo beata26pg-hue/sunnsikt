@@ -1,8 +1,8 @@
 .hero {
     background-image: url("/images/hero-bg.png");
     background-color: var(--color-background);
-    min-height: 160px;
-    padding: 40px 5%;
+    min-height: 120px;
+    padding: 0 5%;
     background-position: center;
 
 
@@ -21,21 +21,23 @@
 .hero-content {
     position: relative;
     z-index: 1;
-    max-width: 550px;
+    max-width: 400px;
 }
 
 .hero-content h1 {
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
-    line-height: 1.1;
+    font-size: clamp(1.6rem, 1.5vw, 2rem);
+    line-height: 1;
     margin-bottom: 16px;
+    font-weight: 600;
 }
 
 .hero-content p {
-    font-size: 1.1rem;
+    font-size: 1rem;
     max-width: 500px;
 }
 
-.hero-mascot {
+.hero-mascot,
+.hero-shipping {
     display: flex;
     align-items: center;
     justify-content: center;

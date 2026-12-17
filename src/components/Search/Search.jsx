@@ -2,7 +2,7 @@ import './Search.css'
 
 export default function Search({ searchTerm, onSearchChange }) {
     return (
-        <div className="search">
+        <div className="Search">
             <input
                 type="search"
                 placeholder="Søk etter produkter ..."

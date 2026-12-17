@@ -1,0 +1,42 @@
+.mascot-speech {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mascot-image img {
+    display: block;
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+.speech-bubble {
+    position: absolute;
+    top: 0;
+    right: -88%;
+    z-index: 2;
+    max-width: 190px;
+    padding: 16px 20px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.speech-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    left: -8px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    transform: rotate(45deg);
+}
+
+.speech-bubble p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}

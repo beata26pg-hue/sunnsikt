@@ -1,6 +1,8 @@
 import Search from '../Search/search';
 import './Header.css';
 import { NavLink, Link } from 'react-router-dom';
+import { LucideStar } from 'lucide-react';
+import { Heart, Store, ShoppingCart, CalendarCheckIcon } from 'lucide-react';
 
 export default function Header({ searchTerm, onSearchChange }) {
     return (
@@ -12,17 +14,21 @@ export default function Header({ searchTerm, onSearchChange }) {
                 </Link>
 
                 <nav className="main-nav">
-                    <NavLink to="/butikk">Butikk</NavLink>
-                    <NavLink to="/oppskrifter">Oppskrifter</NavLink>
-                    <NavLink to="/om-oss">Om oss</NavLink>
+                    <NavLink to="/butikk"><Store />Butikk</NavLink>
+                    <NavLink to="/arrangementer"><CalendarCheckIcon />Arrangementer</NavLink>
+                    <NavLink className="yellow" to="/om-oss"><LucideStar />Dagens overaskelse</NavLink>
                 </nav>
-                <Search
-                    searchTerm={searchTerm}
-                    onSearchChange={onSearchChange}
-                />
-                <button type="button" aria-label="Favoritter">
-                    ♡
-                </button>
+                <div className="nav-action">
+                    <Search
+                        searchTerm={searchTerm}
+                        onSearchChange={onSearchChange}
+                    />
+                    <ShoppingCart />
+                    <button type="button" aria-label="Favoritter">
+                        <Heart color='#BA1108' />
+                    </button>
+                </div>
+
 
 
             </div>

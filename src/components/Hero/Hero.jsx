@@ -1,5 +1,6 @@
-
 import "./Hero.css";
+import MascotSpeechBubble from "../MascotSpeechBubble/MascotSpeechBubble";
+import ShippingProgress from "../ShippingProgress/ShippingProgress";
 
 export default function Hero({ title, description, src, alt }) {
     return (
@@ -10,11 +11,17 @@ export default function Hero({ title, description, src, alt }) {
                     <p>{description}</p>
                 </div>
 
-                <div className="hero-mascot">
-                    <img src={src} alt={alt} />
-                </div>
+                <MascotSpeechBubble
+                    src={src}
+                    alt={alt}
+                    message="Sunn mat. Usunn humor. Gode valg!"
+                />
+
+                <ShippingProgress
+                    currentPoints={75}
+                    targetPoints={100}
+                />
             </div>
         </section>
     );
 }
-

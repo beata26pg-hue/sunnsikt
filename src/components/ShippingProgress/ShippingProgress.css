@@ -1,0 +1,46 @@
+.shipping-progress {
+    padding: 20px;
+    background: #fff;
+    border-radius: 16px;
+    max-width: 280px;
+}
+
+.shipping-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-primary);
+}
+
+.shipping-header h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.shipping-header p {
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+}
+
+.shipping-bar {
+    height: 9px;
+    margin-top: 16px;
+    overflow: hidden;
+    background: #e8eadf;
+    border-radius: 20px;
+}
+
+.shipping-bar-fill {
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.shipping-points {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+}

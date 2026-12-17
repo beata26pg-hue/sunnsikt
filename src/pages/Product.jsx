@@ -1,7 +1,60 @@
+
+import { useParams } from 'react-router-dom';
+import { products } from '../data/products';
+import Hero from '../components/Hero/Hero';
+import { useState } from 'react';
+
+
 export default function Product() {
+    const { slug } = useParams();
+    const [quantity, setQuantity] = useState(1);
+
+    const product = products.find(
+        (product) => product.slug === slug
+    );
+
+    if (!product) {
+        return <h1>Produktet ble ikke funnet</h1>;
+    }
+
     return (
-        <div>
-            <h1>Produktdetaljer</h1>
-        </div>
+        <section className="product-details">
+            <Hero
+                title="Sunnsykt gode valg starter her!"
+                description="Oppdag smakfulle favoritter, finn inspirasjon og samle poeng mens du handler."
+                src={`${import.meta.env.BASE_URL}mascot/love.webp`}
+                alt="Maskoten ønsker velkommen"
+            />
+            <img
+                src={`${import.meta.env.BASE_URL}${product.image}`}
+                alt={product.name}
+            />
+            <h1>{product.name}</h1>
+            <p>{product.description}</p>
+            <strong>{product.price} kr</strong>
+            <p>{product.weight}</p>
+            <p>+{product.points} poeng</p>
+            <div className="quantity-selector">
+                <button
+                    type="button"
+                    onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                >
+                    −
+                </button>
+
+                <span>{quantity}</span>
+
+                <button
+                    type="button"
+                    onClick={() => setQuantity((current) => current + 1)}
+                >
+                    +
+                </button>
+            </div>
+
+            <button type="button">
+                Legg i handlekurv
+            </button>
+        </section>
     );
 }
