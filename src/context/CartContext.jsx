@@ -1,9 +1,19 @@
-import { createContext, useState } from 'react';
+import { createContext, useState, useEffect } from 'react';
 export const CartContext = createContext();
 
 export function CartProvider({ children }) {
-    const [cartItems, setCartItems] = useState([]);
-
+    const [cartItems, setCartItems] = useState(() => {
+        try {
+            const savedCart = localStorage.getItem('cart');
+            return savedCart ? JSON.parse(savedCart) : [];
+        } catch (error) {
+            console.error('Could not load cart:', error);
+            return [];
+        }
+    });
+    useEffect(() => {
+        localStorage.setItem('cart', JSON.stringify(cartItems));
+    }, [cartItems]);
     //currentItems - produkter i gandlekurv
     const addToCart = (product) => {
         setCartItems((currentItems) => {
@@ -22,6 +32,26 @@ export function CartProvider({ children }) {
             return [...currentItems, { ...product, quantity: 1 }];
         });
     };
+    const removeFromCart = (productId) => {
+        setCartItems((currentItems) =>
+            currentItems.filter((item) => item.id !== productId)
+        );
+    };
+
+    const updateQuantity = (productId, quantity) => {
+        if (quantity <= 0) {
+            removeFromCart(productId);
+            return;
+        }
+
+        setCartItems((currentItems) =>
+            currentItems.map((item) =>
+                item.id === productId
+                    ? { ...item, quantity }
+                    : item
+            )
+        );
+    };
     //reduce() går gjennom alle produktene og summerer antallet.
     const totalItems = cartItems.reduce(
         (total, item) => total + item.quantity,
@@ -30,7 +60,15 @@ export function CartProvider({ children }) {
 
     return (
         //deler state med alle komponentene som ligger innenfor Provide
-        <CartContext.Provider value={{ cartItems, addToCart, totalItems }}>
+        <CartContext.Provider
+            value={{
+                cartItems,
+                addToCart,
+                removeFromCart,
+                updateQuantity,
+                totalItems
+            }}
+        >
             {children}
         </CartContext.Provider>
     )

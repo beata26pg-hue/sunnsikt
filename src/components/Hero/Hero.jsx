@@ -2,7 +2,7 @@ import "./Hero.css";
 import MascotSpeechBubble from "../MascotSpeechBubble/MascotSpeechBubble";
 import ShippingProgress from "../ShippingProgress/ShippingProgress";
 
-export default function Hero({ title, description, src, alt }) {
+export default function Hero({ title, description, src, alt, message = "Sunn mat. Usunn humor. Gode valg!" }) {
     return (
         <section className="hero">
             <div className="container">
@@ -14,7 +14,7 @@ export default function Hero({ title, description, src, alt }) {
                 <MascotSpeechBubble
                     src={src}
                     alt={alt}
-                    message="Sunn mat. Usunn humor. Gode valg!"
+                    message={message}
                 />
 
                 <ShippingProgress
