@@ -2,10 +2,15 @@
 import { useParams } from 'react-router-dom';
 import { products } from '../data/products';
 import Hero from '../components/Hero/Hero';
+import { Plus, Minus } from 'lucide-react'
 import { useState } from 'react';
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
 
 
 export default function Product() {
+    const { addToCart } = useContext(CartContext)
+
     const { slug } = useParams();
     const [quantity, setQuantity] = useState(1);
 
@@ -39,7 +44,7 @@ export default function Product() {
                     type="button"
                     onClick={() => setQuantity((current) => Math.max(1, current - 1))}
                 >
-                    −
+                    <Minus />
                 </button>
 
                 <span>{quantity}</span>
@@ -48,11 +53,11 @@ export default function Product() {
                     type="button"
                     onClick={() => setQuantity((current) => current + 1)}
                 >
-                    +
+                    <Plus />
                 </button>
             </div>
 
-            <button type="button">
+            <button type="button" onClick={() => addToCart(product)}>
                 Legg i handlekurv
             </button>
         </section>

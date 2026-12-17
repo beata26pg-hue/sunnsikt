@@ -1,10 +1,13 @@
-import Search from '../Search/search';
 import './Header.css';
+import { useContext } from 'react';
+import { CartContext } from '../../context/CartContext';
+import Search from '../Search/search';
 import { NavLink, Link } from 'react-router-dom';
-import { LucideStar } from 'lucide-react';
-import { Heart, Store, ShoppingCart, CalendarCheckIcon } from 'lucide-react';
+import { Heart, Store, ShoppingCart, CalendarCheckIcon, LucideStar } from 'lucide-react';
 
 export default function Header({ searchTerm, onSearchChange }) {
+    const { cartItems } = useContext(CartContext);
+    const { totalItems } = useContext(CartContext);
     return (
         <header className="site-header">
             <div className="header-inner">
@@ -23,7 +26,10 @@ export default function Header({ searchTerm, onSearchChange }) {
                         searchTerm={searchTerm}
                         onSearchChange={onSearchChange}
                     />
-                    <ShoppingCart />
+                    <Link to="/handlekurv" className="cart-link">
+                        <ShoppingCart />
+                        <span>{totalItems}</span>
+                    </Link>
                     <button type="button" aria-label="Favoritter">
                         <Heart color='#BA1108' />
                     </button>
