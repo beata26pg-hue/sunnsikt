@@ -21,14 +21,31 @@ export default function Product() {
     if (!product) {
         return <h1>Produktet ble ikke funnet</h1>;
     }
+    function getMascotImage(points) {
+        if (points >= 12) return "mascot/love.webp";
+        if (points >= 10) return "mascot/good-job.webp";
+        if (points >= 4) return "mascot/healthy.webp";
+        if (points >= 2) return "mascot/alarm.webp";
+
+        return "mascot/nervous.webp";
+    }
+    function getMascotMessage(points) {
+        if (points >= 12) return "Oi! Dette var sunnsykt bra! ❤️";
+        if (points >= 10) return "Godt valg! Du er på rett spor!";
+        if (points >= 4) return "Her snakker vi gode vaner!";
+        if (points >= 2) return "Jeg skal prøve å ikke ta dette personlig.";
+
+        return "Jeg er bare en liten maskot. Jeg kan ikke redde alle.";
+    }
 
     return (
         <section className="product-details">
             <Hero
                 title="Sunnsykt gode valg starter her!"
                 description="Oppdag smakfulle favoritter, finn inspirasjon og samle poeng mens du handler."
-                src={`${import.meta.env.BASE_URL}mascot/love.webp`}
+                src={`${import.meta.env.BASE_URL}${getMascotImage(product.points)}`}
                 alt="Maskoten ønsker velkommen"
+                message={getMascotMessage(product.points)}
             />
             <img
                 src={`${import.meta.env.BASE_URL}${product.image}`}

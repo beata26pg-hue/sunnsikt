@@ -13,7 +13,7 @@ export default function Header({ searchTerm, onSearchChange }) {
             <div className="header-inner">
 
                 <Link to="/" className="logo">
-                    <img src="./logo.svg" alt="" />
+                    <img src="/sunnsykt/logo.svg" alt="" />
                 </Link>
 
                 <nav className="main-nav">
