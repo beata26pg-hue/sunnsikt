@@ -1,19 +1,26 @@
 
 import './ProductCard.css';
 import { Link } from 'react-router-dom'
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Heart } from 'lucide-react';
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext'
 
 
-export default function ProductCard({ product, viewMode }) {
+export default function ProductCard({
+    product,
+    viewMode,
+    onMouseEnter,
+    onMouseLeave
+}) {
     const { addToCart } = useContext(CartContext);
     return (
-        <div className="product-card">
-            <Link
-                to={`/produkt/${product.slug}`}
-                className={` ${viewMode === 'list' ? 'product-card-list' : ''}`}
-            >
+        <div
+            className={`product-card ${viewMode === 'list' ? 'product-card-list' : ''}`}
+
+        >            <Link
+            to={`/produkt/${product.slug}`}
+
+        >
                 <div className="product-image">
                     <img
                         src={`${import.meta.env.BASE_URL}${product.image}`}
@@ -26,12 +33,18 @@ export default function ProductCard({ product, viewMode }) {
                 <p>{product.weight}</p>
                 <span className="product-points">
                     +{product.points} poeng
+
+                </span>
+                <span className="product-fav">
+                    <button type="button" className="btn btn-fav">
+                        <Heart />
+                    </button>
                 </span>
                 <p className="product-price">{product.price} kr
-                    <button type="button" onClick={() => addToCart(product)}>
+                    <button type="button" className="btn btn-add" onClick={() => addToCart(product)} onMouseEnter={onMouseEnter}
+                        onMouseLeave={onMouseLeave}>
                         <ShoppingCart />
                     </button>
-
                 </p>
 
 

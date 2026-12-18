@@ -8,7 +8,7 @@ export default function MascotSpeechBubble({ src, alt, message }) {
             </div>
 
             <div className="mascot-image">
-                <img src={src} alt={alt} />
+                <img src={src} alt={alt} key={src} />
             </div>
         </div>
     );

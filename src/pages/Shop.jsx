@@ -1,35 +1,71 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { products, categories } from '../data/products';
 import ProductList from '../components/ProductList/ProductList';
 import Hero from '../components/Hero/Hero';
-import { useOutletContext } from 'react-router-dom';
+import MascotSpeechBubble from '../components/MascotSpeechBubble/MascotSpeechBubble';
 import { List, LayoutGrid } from 'lucide-react';
-
+import { getMascotImage } from '../utils/mascotUtils';
 export default function Shop() {
     const [viewMode, setViewMode] = useState('grid');
     const [sortOrder, setSortOrder] = useState('default');
-    const [selectedCategory, setSelectedCategory] = useState('all');
-    const { searchTerm } = useOutletContext();
+    const [selectedCategories, setSelectedCategories] = useState([]);
+    const [searchTerm, setSearchTerm] = useState('');
+    //product filter
+    const [isSticky, setIsSticky] = useState(false);
+    const stickyTriggerRef = useRef(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsSticky(
+                    !entry.isIntersecting &&
+                    entry.boundingClientRect.top < 80
+                );
+            },
+            {
+                rootMargin: '-80px 0px 0px 0px',
+                threshold: 0
+            }
+        );
+
+        const trigger = stickyTriggerRef.current;
+
+        if (trigger) {
+            observer.observe(trigger);
+        }
+
+        return () => observer.disconnect();
+    }, []);
+
+    const [hoveredProduct, setHoveredProduct] = useState(null);
 
     const filteredProducts = products.filter((product) => {
         const matchesCategory =
-            selectedCategory === 'all' ||
-            product.categorySlug === selectedCategory;
+            selectedCategories.length === 0 ||
+            selectedCategories.includes(product.categorySlug);
 
         const matchesSearch =
             product.name.toLowerCase().includes(searchTerm.toLowerCase());
 
         return matchesCategory && matchesSearch;
     });
-
+    const handleCategoryChange = (categorySlug) => {
+        setSelectedCategories((currentCategories) =>
+            currentCategories.includes(categorySlug)
+                ? currentCategories.filter((slug) => slug !== categorySlug)
+                : [...currentCategories, categorySlug]
+        );
+    };
     const sortedProducts = [...filteredProducts].sort((a, b) => {
         switch (sortOrder) {
             case 'price-asc':
                 return a.price - b.price;
-
             case 'price-desc':
                 return b.price - a.price;
-
+            case 'points-asc':
+                return a.points - b.points;
+            case 'points-desc':
+                return b.points - a.points;
             case 'name-asc':
                 return a.name.localeCompare(b.name, 'nb');
 
@@ -46,30 +82,67 @@ export default function Shop() {
             <Hero
                 title="Sunnsykt gode valg starter her!"
                 description="Oppdag smakfulle favoritter, finn inspirasjon og samle poeng mens du handler."
-                src={`${import.meta.env.BASE_URL}mascot/basket.webp`}
+                src={`${import.meta.env.BASE_URL}mascot/confident.webp`}
                 alt="Maskoten ønsker velkommen"
+            />
+            <div
+                ref={stickyTriggerRef}
+                className="sticky-trigger"
             />
             <div className="container shop">
                 <div className="filter">
-                    <label htmlFor="category-filter">
-                        Velg kategori
-                    </label>
-                    <select name="category-filter" id="category-filter"
-                        value={selectedCategory}
-                        onChange={(event) =>
-                            setSelectedCategory(event.target.value)
-                        }
-                    >
-                        <option value="all">Alle kategorier</option>
-                        {categories.map((category) => (
-                            <option
-                                key={category.slug}
-                                value={category.slug}>
-                                {category.name}
-                            </option>
-                        )
+
+                    <h3>Filter</h3>
+
+                    <aside className="shop-sidebar">
+
+                        <div className="search">
+                            <input
+                                type="search"
+                                placeholder="Søk etter produkter ..."
+                                value={searchTerm}
+                                onChange={(event) => setSearchTerm(event.target.value)}
+                            />
+                        </div>
+                        <div className="filter-group">
+                            <h3>Kategorier</h3>
+
+                            {categories.map((category) => (
+                                <label className="filter-option" key={category.slug}>
+                                    <input
+                                        type="checkbox"
+                                        checked={selectedCategories.includes(category.slug)}
+                                        onChange={() => handleCategoryChange(category.slug)}
+                                    />
+
+                                    <span>{category.name}</span>
+                                    <span className="filter-count">
+                                        ({category.productCount})
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
+                        {isSticky && (
+                            <MascotSpeechBubble
+                                variant="sidebar"
+                                src={`${import.meta.env.BASE_URL}${hoveredProduct
+                                    ? getMascotImage(hoveredProduct.points)
+                                    : "mascot/confident.webp"
+                                    }`}
+                                alt="Maskoten reagerer på produktet"
+
+                            />
                         )}
-                    </select>
+                    </aside>
+
+                    {selectedCategories.length > 0 && (
+                        <button
+                            type="button"
+                            onClick={() => setSelectedCategories([])}
+                        >
+                            Nullstill filter
+                        </button>
+                    )}
                 </div>
                 <div className="products">
 
@@ -83,6 +156,8 @@ export default function Shop() {
                             aria-label="Sorter produkter"
                         >
                             <option value="default">Standard sortering</option>
+                            <option value="points-asc">Poeng: lavest først</option>
+                            <option value="points-desc">Poeng: høyest først</option>
                             <option value="price-asc">Pris: lavest først</option>
                             <option value="price-desc">Pris: høyest først</option>
                             <option value="name-asc">Navn: A–Å</option>
@@ -114,6 +189,7 @@ export default function Shop() {
                         <ProductList
                             products={sortedProducts}
                             viewMode={viewMode}
+                            onProductHover={setHoveredProduct}
                         />
                     ) : (
                         <div className="no-products">

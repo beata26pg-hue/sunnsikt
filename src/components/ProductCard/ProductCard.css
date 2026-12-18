@@ -47,6 +47,7 @@
     font-size: 1rem;
     font-weight: 650;
     color: var(--color-text);
+    width: 200px;
 }
 
 .product-info p {
@@ -59,6 +60,22 @@
     font-size: 1rem;
     color: var(--color-text);
     font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+
+    button {
+        background-color: var(--color-accent-coral);
+        color: var(--color-background);
+        padding: 5px 10px;
+        border-radius: 8px;
+    }
+
+    button:hover {
+        background-color: var(--color-primary);
+        color: var(--color-background);
+        padding: 5px 10px;
+        border-radius: 8px;
+    }
 }
 
 .product-points {
@@ -73,6 +90,16 @@
     position: absolute;
     top: 5px;
     left: 10px;
+}
+
+.product-fav {
+    align-self: flex-start;
+    margin-top: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    position: absolute;
+    top: 5px;
+    right: 10px;
 }
 
 @media (max-width: 900px) {
