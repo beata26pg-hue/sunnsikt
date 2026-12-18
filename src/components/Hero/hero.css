@@ -1,9 +1,11 @@
 .hero {
-    background-image: url("/images/hero-bg.png");
-    background-color: var(--color-background);
+
     min-height: 120px;
-    padding: 0 5%;
-    background-position: center;
+    background: linear-gradient(105deg,
+            #EAE9DE 0%,
+            #E8E9DE 48%,
+            #DDE4D5 100%);
+    box-shadow: var(--shadow);
 
 
     .container {
@@ -13,6 +15,8 @@
         justify-content: space-between;
         overflow: hidden;
         background-size: cover;
+        margin-top: 0;
+        padding-top: 20px;
 
     }
 }

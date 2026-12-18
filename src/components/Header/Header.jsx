@@ -1,11 +1,10 @@
 import './Header.css';
 import { useContext } from 'react';
 import { CartContext } from '../../context/CartContext';
-import Search from '../Search/search';
 import { NavLink, Link } from 'react-router-dom';
-import { Heart, Store, ShoppingCart, CalendarCheckIcon, LucideStar } from 'lucide-react';
+import { Heart, Store, ShoppingCart, CalendarCheckIcon, LucideStar, User } from 'lucide-react';
 
-export default function Header({ searchTerm, onSearchChange }) {
+export default function Header() {
     const { cartItems } = useContext(CartContext);
     const { totalItems } = useContext(CartContext);
     return (
@@ -18,17 +17,16 @@ export default function Header({ searchTerm, onSearchChange }) {
 
                 <nav className="main-nav">
                     <NavLink to="/butikk"><Store />Butikk</NavLink>
-                    <NavLink to="/arrangementer"><CalendarCheckIcon />Arrangementer</NavLink>
-                    <NavLink className="yellow" to="/om-oss"><LucideStar />Dagens overaskelse</NavLink>
+                    <NavLink to="/arrangementer"><CalendarCheckIcon />Tilbud</NavLink>
+                    <NavLink className="yellow" to="/om-oss"><LucideStar fill='#FC6604' />Dagens overaskelse</NavLink>
                 </nav>
                 <div className="nav-action">
-                    <Search
-                        searchTerm={searchTerm}
-                        onSearchChange={onSearchChange}
-                    />
+                    <button type="button" aria-label="Favoritter">
+                        <User fill='#0f3b19' />
+                    </button>
                     <Link to="/handlekurv" className="cart-link">
                         <ShoppingCart />
-                        <span>{totalItems}</span>
+                        <span className="cart-count">{totalItems}</span>
                     </Link>
                     <button type="button" aria-label="Favoritter">
                         <Heart color='#BA1108' />

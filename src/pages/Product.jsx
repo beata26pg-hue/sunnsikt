@@ -6,7 +6,7 @@ import { Plus, Minus } from 'lucide-react'
 import { useState } from 'react';
 import { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
-
+import { getMascotImage, getMascotMessage } from '../utils/mascotUtils';
 
 export default function Product() {
     const { addToCart } = useContext(CartContext)
@@ -21,22 +21,6 @@ export default function Product() {
     if (!product) {
         return <h1>Produktet ble ikke funnet</h1>;
     }
-    function getMascotImage(points) {
-        if (points >= 12) return "mascot/love.webp";
-        if (points >= 10) return "mascot/good-job.webp";
-        if (points >= 4) return "mascot/healthy.webp";
-        if (points >= 2) return "mascot/alarm.webp";
-
-        return "mascot/nervous.webp";
-    }
-    function getMascotMessage(points) {
-        if (points >= 12) return "Oi! Dette var sunnsykt bra! ❤️";
-        if (points >= 10) return "Godt valg! Du er på rett spor!";
-        if (points >= 4) return "Her snakker vi gode vaner!";
-        if (points >= 2) return "Jeg skal prøve å ikke ta dette personlig.";
-
-        return "Jeg er bare en liten maskot. Jeg kan ikke redde alle.";
-    }
 
     return (
         <section className="product-details">
@@ -47,36 +31,46 @@ export default function Product() {
                 alt="Maskoten ønsker velkommen"
                 message={getMascotMessage(product.points)}
             />
-            <img
-                src={`${import.meta.env.BASE_URL}${product.image}`}
-                alt={product.name}
-            />
-            <h1>{product.name}</h1>
-            <p>{product.description}</p>
-            <strong>{product.price} kr</strong>
-            <p>{product.weight}</p>
-            <p>+{product.points} poeng</p>
-            <div className="quantity-selector">
-                <button
-                    type="button"
-                    onClick={() => setQuantity((current) => Math.max(1, current - 1))}
-                >
-                    <Minus />
-                </button>
 
-                <span>{quantity}</span>
+            <div className="product container">
+                <div className="product-image">
+                    <img
+                        src={`${import.meta.env.BASE_URL}${product.image}`}
+                        alt={product.name}
+                    />
+                </div>
+                <div className="product-data">
+                    <h1>{product.name}</h1>
+                    <p>{product.description}</p>
+                    <p className="proce">{product.price} kr</p>
+                    <p>{product.weight}</p>
+                    <p><Plus /> {product.points} poeng</p>
+                    <div className="quantity-selector">
+                        <button
+                            className="btn btn-count"
+                            type="button"
+                            onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                        >
+                            <Minus />
+                        </button>
 
-                <button
-                    type="button"
-                    onClick={() => setQuantity((current) => current + 1)}
-                >
-                    <Plus />
-                </button>
+                        <span className="quantity">{quantity}</span>
+
+                        <button
+                            className="btn btn-count"
+                            type="button"
+                            onClick={() => setQuantity((current) => current + 1)}
+                        >
+                            <Plus />
+                        </button>
+                    </div>
+
+                    <button className="btn btn-add" type="button" onClick={() => addToCart(product)}>
+                        Legg i handlekurv
+                    </button>
+                </div>
+
             </div>
-
-            <button type="button" onClick={() => addToCart(product)}>
-                Legg i handlekurv
-            </button>
         </section>
     );
 }

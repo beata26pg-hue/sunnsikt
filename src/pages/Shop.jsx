@@ -3,7 +3,7 @@ import { products, categories } from '../data/products';
 import ProductList from '../components/ProductList/ProductList';
 import Hero from '../components/Hero/Hero';
 import { useOutletContext } from 'react-router-dom';
-import { List, LayoutGrid, Search } from 'lucide-react';
+import { List, LayoutGrid } from 'lucide-react';
 
 export default function Shop() {
     const [viewMode, setViewMode] = useState('grid');
@@ -51,7 +51,6 @@ export default function Shop() {
             />
             <div className="container shop">
                 <div className="filter">
-                    <Search />
                     <label htmlFor="category-filter">
                         Velg kategori
                     </label>

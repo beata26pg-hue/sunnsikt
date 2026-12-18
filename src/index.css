@@ -1,27 +1,38 @@
 :root {
-  --color-primary: #477A55;
-  --color-background: #F6F4EA;
-  --color-accent: #E9A65B;
-  --color-accent-coral: #E98978;
-  --color-surface: #DCE8D5;
-  --color-text: #333B32;
-  --color-muted: #8CAFA0;
+  /* Brand colors */
+  --color-primary: #244532;
+  --color-primary-hover: #193625;
+
+  /* Backgrounds */
+  --color-background: #F5F0E8;
+  --color-surface: #FFFDFA;
+  --color-surface-soft: #EAE3D8;
+
+  /* Accent colors */
+  --color-accent: #C58A45;
+  --color-accent-coral: #B9826D;
+
+  /* Text */
+  --color-text: #292B26;
+  --color-muted: #77756D;
   --color-white: #FFFFFF;
 
-  --color-border: #E5E3D8;
-  --color-primary-hover: #386747;
-  --color-surface-soft: #EEF2E9;
+  /* Borders */
+  --color-border: #DED6CA;
 
+  /* Shadows */
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px,
-    rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(43, 38, 29, 0.07) 0 8px 20px -4px,
+    rgba(43, 38, 29, 0.04) 0 3px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Typography */
+  --sans: 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --heading: Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  font: 16px/150% var(--sans);
+  letter-spacing: 0.1px;
+
   color: var(--color-text);
   background: var(--color-background);
   color-scheme: light;
@@ -45,7 +56,6 @@ body {
 #root {
   width: 100%;
   max-width: 100%;
-  text-align: center;
   border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
@@ -90,6 +100,12 @@ h2 {
 
 p {
   margin: 0;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 code,
